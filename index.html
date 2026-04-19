@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雨与坠落的字</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body tabindex="-1">
+    <header class="sky">
+      <div class="cloud-rail" id="cloudRail">
+        <div class="cloud-pack" id="cloudPack">
+          <div class="cloud">☁️</div>
+        </div>
+        <div class="rain-column" id="rainColumn" aria-hidden="true">
+          <canvas id="rainCanvas" width="300" height="800"></canvas>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <p class="hint">
+        先<strong>点击页面</strong>获得焦点，再用 <kbd>←</kbd> <kbd>→</kbd> 或 <kbd>A</kbd> <kbd>D</kbd> 移动云朵；也可<strong>拖拽云朵区域</strong>。雨带下方的字会像雨滴一样掉落。
+      </p>
+      <div class="poem" id="poem">
+        <!-- 由 main.js 将段落拆为逐字 slot，便于脱落动画 -->
+        <p>
+          Rain writes thin vertical laws across the page, and every letter waits to see if it may stand. A narrow streak lands first, then another, and the sentence starts to loosen at the seam.
+        </p>
+        <p>
+          Wishing me like to one more rich in hope, Featured like him like him with friends possessed, Desiring this man's art and that man's scope, With what I most enjoy contented least;
+        </p>
+        <p>
+          Yet in these thoughts myself almost despising, Haply I think on thee, and then my state, Like to the lark at break of day arising From sullen earth, sings hymns at heaven's gate;
+        </p>
+        <p>
+          For thy sweet love remembered such wealth brings That then I scorn to change my state with kings.
+        </p>
+      </div>
+    </main>
+
+    <div id="fallLayer" class="fall-layer" aria-hidden="true"></div>
+
+    <button
+      type="button"
+      class="settings-trigger"
+      id="settingsTrigger"
+      aria-expanded="false"
+      aria-controls="settingsPanel"
+      title="设置"
+    >
+      设置
+    </button>
+    <div class="settings-scrim" id="settingsScrim" aria-hidden="true"></div>
+    <aside
+      class="settings-panel"
+      id="settingsPanel"
+      role="dialog"
+      aria-labelledby="settingsTitle"
+      aria-modal="true"
+      aria-hidden="true"
+    >
+      <div class="settings-panel__header">
+        <h2 class="settings-panel__title" id="settingsTitle">效果设置</h2>
+        <button type="button" class="settings-panel__close" id="settingsClose" aria-label="关闭">
+          ×
+        </button>
+      </div>
+      <div class="settings-panel__body">
+        <label class="settings-field" for="settingRainSpeed">
+          <span class="settings-field__label">雨与字下落速度（像素/秒）</span>
+          <span class="settings-field__value" id="settingRainSpeedVal">72</span>
+        </label>
+        <input
+          class="settings-range"
+          type="range"
+          id="settingRainSpeed"
+          min="18"
+          max="220"
+          step="1"
+          value="72"
+        />
+
+        <label class="settings-field" for="settingRainWidth">
+          <span class="settings-field__label">雨带宽度（像素）</span>
+          <span class="settings-field__value" id="settingRainWidthVal">64</span>
+        </label>
+        <input
+          class="settings-range"
+          type="range"
+          id="settingRainWidth"
+          min="24"
+          max="420"
+          step="1"
+          value="64"
+        />
+
+        <label class="settings-field settings-field--block" for="settingPoemText">
+          <span class="settings-field__label">正文（空行分段；修改后实时预览）</span>
+        </label>
+        <textarea class="settings-textarea" id="settingPoemText" rows="14" spellcheck="false"></textarea>
+      </div>
+    </aside>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>
